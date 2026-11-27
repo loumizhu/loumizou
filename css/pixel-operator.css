@@ -201,23 +201,38 @@
    Header: Logo Inline With Menu
    Moves the logo out of its absolute top-left corner and places it on the
    same line as the menu items, to their left, reduced by 80% (85px -> 17px).
+   Targets the wrapper classes (not the per-page element ids) so it works on
+   every page: index #el-70fe77d6, environments #el-fb91fa04, about #el-1f238692.
    ========================================================================== */
-#el-9ddf67a1 > .vce-col-content {
+#el-9ddf67a1 > .vce-col-inner > .vce-col-content {
   display: flex;
   align-items: center;
 }
 
-#el-70fe77d6 {
+#el-9ddf67a1 .vce-single-image-container {
+  flex: 0 0 auto;
+}
+
+#el-9ddf67a1 .vce-single-image-wrapper {
   position: static !important;
   left: auto !important;
   top: auto !important;
   width: auto !important;
   height: auto !important;
-  flex: 0 0 auto;
-  margin: 0 18px 0 10px;
+  display: block !important;
+  visibility: visible !important;
+  float: none !important;
+  margin: 0 18px 0 10px !important;
 }
 
-#el-70fe77d6 .vce-single-image-figure-inner {
+#el-9ddf67a1 .vce-single-image-wrapper figure,
+#el-9ddf67a1 .vce-single-image-figure-inner {
+  display: block;
+  margin: 0;
+  line-height: 0;
+}
+
+#el-9ddf67a1 .vce-single-image-figure-inner {
   width: 17px !important;
 }
 
@@ -232,26 +247,15 @@
   min-width: 0;
 }
 
-@media screen and (max-width: 768px) {
-  /* Logo stays visible on mobile, left of the hamburger toggle */
-  #el-70fe77d6 {
-    display: block !important;
-    visibility: visible !important;
-    float: none !important;
-    clear: none !important;
-  }
-}
-
 /* ==========================================================================
    Mobile Menu: Hamburger Icon & 20%-Transparent Button Backgrounds
-   The original toggle icon relies on the "dashicons" icon font, which is
-   never loaded on this static site, so it renders as an empty square.
-   It is replaced here by a pure CSS hamburger. The open/closed menu panel
-   and every menu item get their dark navy background back at 80% opacity
-   (20% transparent).
+   The original toggle icon relied on the "dashicons" icon font, which is
+   never loaded on this static site, so it rendered as an empty square.
+   It is replaced here by a pure CSS hamburger (an X when open). The open
+   mobile menu panel gets its dark navy background back at 80% opacity
+   (20% transparent); items stay transparent so the panel reads evenly.
    ========================================================================== */
-#mega-menu-wrap-primary .mega-menu-toggle .mega-toggle-block-1:before,
-#mega-menu-wrap-primary .mega-menu-toggle.mega-menu-open .mega-toggle-block-1:before {
+#mega-menu-wrap-primary .mega-menu-toggle .mega-toggle-block-1:before {
   content: "" !important;
   font-family: inherit !important;
   font-size: 0 !important;
@@ -265,6 +269,18 @@
   margin: 0 8px 0 2px;
 }
 
+#mega-menu-wrap-primary .mega-menu-toggle.mega-menu-open .mega-toggle-block-1:before {
+  content: "\00D7" !important;
+  font-size: 30px !important;
+  line-height: 1;
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  color: #ddd;
+}
+
 @media only screen and (max-width: 768px) {
   #mega-menu-wrap-primary .mega-menu-toggle {
     background: rgba(1, 25, 45, 0.8) !important;
@@ -272,10 +288,6 @@
 
   #mega-menu-wrap-primary .mega-menu-toggle + #mega-menu-primary {
     background: rgba(1, 25, 45, 0.8) !important;
-  }
-
-  #mega-menu-wrap-primary #mega-menu-primary li.mega-menu-item {
-    background: rgba(1, 25, 45, 0.8);
   }
 }
 
