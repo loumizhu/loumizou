@@ -200,7 +200,10 @@
 /* ==========================================================================
    Header: Logo Inline With Menu
    Moves the logo out of its absolute top-left corner and places it on the
-   same line as the menu items, to their left, reduced by 80% (85px -> 17px).
+   same line as the menu items, right next to the first item on its left.
+   Its height is a percentage of the top toolbar (no fixed pixel size), so
+   it always stays contained in the bar: ~50px on the 70px desktop bar,
+   ~58px on the 80px mobile toggle bar.
    Targets the wrapper classes (not the per-page element ids) so it works on
    every page: index #el-70fe77d6, environments #el-fb91fa04, about #el-1f238692.
    ========================================================================== */
@@ -211,6 +214,9 @@
 
 #el-9ddf67a1 .vce-single-image-container {
   flex: 0 0 auto;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
 }
 
 #el-9ddf67a1 .vce-single-image-wrapper {
@@ -218,7 +224,8 @@
   left: auto !important;
   top: auto !important;
   width: auto !important;
-  height: auto !important;
+  height: 72% !important;
+  aspect-ratio: 85 / 65;
   display: block !important;
   visibility: visible !important;
   float: none !important;
@@ -230,10 +237,15 @@
   display: block;
   margin: 0;
   line-height: 0;
+  width: auto !important;
+  height: 100%;
 }
 
-#el-9ddf67a1 .vce-single-image-figure-inner {
-  width: 17px !important;
+/* Neutralise the inline padding-bottom aspect hack; the wrapper's
+   aspect-ratio above now controls the shape. */
+#el-9ddf67a1 .vce-single-image-inner {
+  padding-bottom: 0 !important;
+  height: 100%;
 }
 
 /* Starfield layers stay zero-width so they don't push the menu around */

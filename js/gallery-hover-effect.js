@@ -426,7 +426,7 @@ const HOVER_CONFIG = {
                 width: max-content;
                 max-width: min(340px, calc(100% - 24px));
                 padding: 10px 14px 11px;
-                background: rgba(3, 8, 15, 0.90);
+                background: rgba(3, 8, 15, 0.70);
                 border: 1px solid rgba(53, 196, 240, 0.28);
                 border-left: 3px solid #35c4f0;
                 border-radius: 2px;
@@ -542,6 +542,25 @@ const HOVER_CONFIG = {
         let lastGlyphTime = 0;
         let currentGlyph = getRandomGlyph();
 
+        // Glide the card's height toward its content height every frame, so
+        // line wraps and the title-to-desc baton pass ease smoothly instead
+        // of jumping abruptly.
+        cardEl._lzH = cardEl.offsetHeight;
+        function smoothHeight() {
+            const target = cardEl.scrollHeight;
+            if (Math.abs(target - cardEl._lzH) > 0.5) {
+                cardEl._lzH += (target - cardEl._lzH) * 0.2;
+                if (Math.abs(target - cardEl._lzH) < 0.5) cardEl._lzH = target;
+                cardEl.style.overflow = 'hidden';
+                cardEl.style.height = cardEl._lzH + 'px';
+            }
+        }
+        function releaseHeight() {
+            cardEl._lzH = null;
+            cardEl.style.overflow = '';
+            cardEl.style.height = '';
+        }
+
         function tick(now) {
             if (isCancelled) return;
             const elapsed = now - startTime;
@@ -597,8 +616,11 @@ const HOVER_CONFIG = {
             else {
                 titleEl.textContent = titleText;
                 if (hasDesc) descEl.textContent = descText;
+                releaseHeight();
                 return;
             }
+
+            smoothHeight();
 
             rafId = requestAnimationFrame(tick);
         }
@@ -609,6 +631,7 @@ const HOVER_CONFIG = {
             cancel: function() {
                 isCancelled = true;
                 if (rafId) cancelAnimationFrame(rafId);
+                releaseHeight();
             }
         };
     }

@@ -3,14 +3,32 @@
 
 .pswp--lz .pswp__caption--fake { display: none !important; }
 .pswp--lz .pswp__caption {
-  position: fixed; top: 0; right: 0; bottom: 0; left: auto;
-  width: var(--lz-card-w); min-height: 0;
-  background: #051626; border-left: 1px solid rgba(21, 146, 185, .35);
+  position: fixed; top: auto; right: 24px; bottom: 24px; left: auto;
+  width: var(--lz-card-w); max-height: calc(100vh - 48px);
+  background: rgba(5, 22, 38, .92); border: 1px solid rgba(21, 146, 185, .35);
+  border-radius: 4px;
   overflow-y: auto; overscroll-behavior: contain; z-index: 1600;
 }
-.pswp--lz .pswp__caption__center { max-width: none; margin: 0; padding: 64px 28px 32px; text-align: left; }
-.pswp--lz .pswp__scroll-wrap { width: calc(100% - var(--lz-card-w)); }
+.pswp--lz .pswp__caption__center { max-width: none; margin: 0; padding: 28px 24px; text-align: left; }
+.pswp--lz .pswp__scroll-wrap { width: 100%; }
 .pswp--lz .pswp__ui--idle .pswp__caption { opacity: 1; }
+
+/* Page behind the lightbox must not scroll while the lightbox is open */
+html.lz-lightbox-open { overflow: hidden !important; }
+
+/* Landscape artwork: artwork is wide, so the card docks to the bottom centre */
+@media (min-width: 900px) {
+  .pswp--lz.lz-orient-landscape .pswp__caption {
+    right: auto; left: 50%; transform: translateX(-50%);
+    width: min(560px, calc(100vw - 48px));
+    max-height: 38vh;
+  }
+
+  /* Portrait artwork: artwork is tall, so the card floats in the right pillarbox */
+  .pswp--lz.lz-orient-portrait .pswp__caption {
+    width: min(var(--lz-card-w), calc(100vw - 48px));
+  }
+}
 
 .lz-card { font-family: Roboto, "Helvetica Neue", Arial, sans-serif; color: #b8cdd9; }
 .lz-card-project { margin: 0 0 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #5fb3d3; }
@@ -32,7 +50,8 @@
   /* Full-viewport image: the details card overlays instead of taking layout space */
   .pswp--lz .pswp__scroll-wrap { width: 100%; height: 100%; }
   .pswp--lz .pswp__caption {
-    top: auto; left: 0; width: 100%; height: auto; max-height: 70vh;
+    top: auto; left: 0; right: 0; bottom: 0; width: 100%; height: auto;
+    max-height: 70vh; border-radius: 0;
     border-left: 0; border-top: 1px solid rgba(21, 146, 185, .35);
     box-shadow: 0 -8px 24px rgba(0, 0, 0, .45);
     transform: translateY(102%);
@@ -84,7 +103,7 @@
   width: max-content;
   max-width: min(340px, calc(100% - 24px));
   padding: 10px 14px 11px;
-  background: rgba(3, 8, 15, 0.90);
+  background: rgba(3, 8, 15, 0.70);
   border: 1px solid rgba(53, 196, 240, 0.28);
   border-left: 3px solid #35c4f0;
   border-radius: 2px;
