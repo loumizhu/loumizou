@@ -1,0 +1,281 @@
+/* ==========================================================================
+   Pixel Operator Font Family - Web Font Definitions
+   Author: Jayvee Enaguas (HarvettFox96) - CC0 / Public Domain
+   ========================================================================== */
+
+/* Standard Pixel Operator (16px base) */
+@font-face {
+  font-family: 'Pixel Operator';
+  src: url('../fonts/pixel-operator/PixelOperator.woff2') format('woff2'),
+       url('../fonts/pixel-operator/PixelOperator.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pixel Operator';
+  src: url('../fonts/pixel-operator/PixelOperator-Bold.woff2') format('woff2'),
+       url('../fonts/pixel-operator/PixelOperator-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Pixel Operator 8 (8px base - Chunky Retro Arcade) */
+@font-face {
+  font-family: 'Pixel Operator 8';
+  src: url('../fonts/pixel-operator/PixelOperator8.woff2') format('woff2'),
+       url('../fonts/pixel-operator/PixelOperator8.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pixel Operator 8';
+  src: url('../fonts/pixel-operator/PixelOperator8-Bold.woff2') format('woff2'),
+       url('../fonts/pixel-operator/PixelOperator8-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Pixel Operator Mono (Monospaced 8-bit) */
+@font-face {
+  font-family: 'Pixel Operator Mono';
+  src: url('../fonts/pixel-operator/PixelOperatorMono.woff2') format('woff2'),
+       url('../fonts/pixel-operator/PixelOperatorMono.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pixel Operator Mono';
+  src: url('../fonts/pixel-operator/PixelOperatorMono-Bold.woff2') format('woff2'),
+       url('../fonts/pixel-operator/PixelOperatorMono-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Pixel Operator Small Caps */
+@font-face {
+  font-family: 'Pixel Operator SC';
+  src: url('../fonts/pixel-operator/PixelOperatorSC.woff2') format('woff2'),
+       url('../fonts/pixel-operator/PixelOperatorSC.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pixel Operator SC';
+  src: url('../fonts/pixel-operator/PixelOperatorSC-Bold.woff2') format('woff2'),
+       url('../fonts/pixel-operator/PixelOperatorSC-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   Global Pixel Operator Typography & Glow Rules
+   (Clean glowing retro arcade aesthetic, NO drop shadow)
+   ========================================================================== */
+.lz-nav,
+.lz-about h1,
+.unified-site-footer,
+#mega-menu-primary > li.mega-menu-item > a.mega-menu-link {
+  font-family: 'Pixel Operator', monospace !important;
+}
+
+/* Glow on headings without drop shadow */
+.lz-about h1 {
+  font-family: 'Pixel Operator', monospace !important;
+  font-weight: 700 !important;
+  color: #1592b9 !important;
+  text-shadow: 0 0 10px #201e81, 0 0 20px #201e81 !important;
+}
+
+/* Unified Footer Styling */
+.unified-site-footer {
+  max-width: 860px;
+  margin: 18px auto 16px;
+  padding: 12px 16px 0;
+  border-top: 1px solid rgba(21, 146, 185, 0.28);
+  font-family: 'Pixel Operator', monospace;
+  text-align: center;
+}
+
+.unified-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.unified-footer-menu {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.unified-footer-menu a {
+  color: #1592b9;
+  text-decoration: none;
+  font-size: 20px;
+  line-height: 1.2;
+  text-shadow: 0 0 8px #201e81, 0 0 16px #201e81;
+  white-space: nowrap;
+  transition: color 0.15s, text-shadow 0.15s;
+}
+
+.unified-footer-menu a:hover,
+.unified-footer-menu a:focus,
+.unified-footer-menu a[aria-current],
+.unified-footer-menu a.is-current {
+  color: #ffffff;
+  text-shadow: 0 0 10px #35c4f0, 0 0 20px #201e81;
+}
+
+.unified-footer-separator {
+  color: rgba(21, 146, 185, 0.6);
+  font-size: 18px;
+  line-height: 1;
+  user-select: none;
+}
+
+.unified-footer-rights {
+  color: #6d8ba6;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.unified-footer-rights a {
+  color: #8daecb;
+  text-decoration: none;
+  text-shadow: 0 0 8px #201e81;
+}
+
+.unified-footer-rights a:hover {
+  color: #35c4f0;
+}
+
+/* ==========================================================================
+   Header Seam & Gap Fix (Across All Pages)
+   Eliminates the 5px color seam between menu and page content by ensuring
+   the animated starfield covers the full 70px header height and removing
+   the opaque #01192d menu background.
+   ========================================================================== */
+.o {
+  height: 70px !important;
+}
+
+#mega-menu-wrap-primary {
+  background: transparent !important;
+}
+
+#mega-menu-wrap-primary #mega-menu-primary {
+  background: transparent !important;
+}
+
+#el-8eaa380c,
+#el-8eaa380c .vce-col-inner,
+#el-8eaa380c .vce-col-content {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.lz-contact-wrapper {
+  margin-top: 0 !important;
+}
+
+/* ==========================================================================
+   Header: Logo Inline With Menu
+   Moves the logo out of its absolute top-left corner and places it on the
+   same line as the menu items, to their left, reduced by 80% (85px -> 17px).
+   ========================================================================== */
+#el-9ddf67a1 > .vce-col-content {
+  display: flex;
+  align-items: center;
+}
+
+#el-70fe77d6 {
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  width: auto !important;
+  height: auto !important;
+  flex: 0 0 auto;
+  margin: 0 18px 0 10px;
+}
+
+#el-70fe77d6 .vce-single-image-figure-inner {
+  width: 17px !important;
+}
+
+/* Starfield layers stay zero-width so they don't push the menu around */
+#el-9ddf67a1 .vce-raw-html {
+  flex: 0 0 0;
+  width: 0;
+}
+
+#el-9ddf67a1 .vce-shortcode {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media screen and (max-width: 768px) {
+  /* Logo stays visible on mobile, left of the hamburger toggle */
+  #el-70fe77d6 {
+    display: block !important;
+    visibility: visible !important;
+    float: none !important;
+    clear: none !important;
+  }
+}
+
+/* ==========================================================================
+   Mobile Menu: Hamburger Icon & 20%-Transparent Button Backgrounds
+   The original toggle icon relies on the "dashicons" icon font, which is
+   never loaded on this static site, so it renders as an empty square.
+   It is replaced here by a pure CSS hamburger. The open/closed menu panel
+   and every menu item get their dark navy background back at 80% opacity
+   (20% transparent).
+   ========================================================================== */
+#mega-menu-wrap-primary .mega-menu-toggle .mega-toggle-block-1:before,
+#mega-menu-wrap-primary .mega-menu-toggle.mega-menu-open .mega-toggle-block-1:before {
+  content: "" !important;
+  font-family: inherit !important;
+  font-size: 0 !important;
+  display: inline-block;
+  align-self: center;
+  width: 26px;
+  height: 3px;
+  background: #ddd;
+  border-radius: 1px;
+  box-shadow: 0 -8px 0 #ddd, 0 8px 0 #ddd;
+  margin: 0 8px 0 2px;
+}
+
+@media only screen and (max-width: 768px) {
+  #mega-menu-wrap-primary .mega-menu-toggle {
+    background: rgba(1, 25, 45, 0.8) !important;
+  }
+
+  #mega-menu-wrap-primary .mega-menu-toggle + #mega-menu-primary {
+    background: rgba(1, 25, 45, 0.8) !important;
+  }
+
+  #mega-menu-wrap-primary #mega-menu-primary li.mega-menu-item {
+    background: rgba(1, 25, 45, 0.8);
+  }
+}
+

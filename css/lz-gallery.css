@@ -51,7 +51,6 @@
   border: 1px solid rgba(53, 196, 240, 0.28);
   border-left: 3px solid #35c4f0;
   border-radius: 2px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.70);
   z-index: 25;
   pointer-events: none;
   opacity: 0;

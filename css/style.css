@@ -83,7 +83,7 @@
 
 @media only screen and (min-width: 769px) {
     #mega-menu-wrap-primary {
-        background: #01192d;
+        background: transparent;
     }
 }
 
@@ -2204,7 +2204,7 @@
     
 
         .o {
-            height: 65px;
+            height: 70px;
             left: 0;
             opacity: .5;
             position: absolute;
