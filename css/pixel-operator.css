@@ -198,6 +198,32 @@
 }
 
 /* ==========================================================================
+   Page Chrome Fixes
+   - scrollbar-gutter: stable on every page (this stylesheet is loaded
+     everywhere) so the lightbox scroll lock never reflows the layout.
+   - overflow-x clip on the body kills the 5px horizontal overflow from the
+     theme's negative margins; without it the mobile toggle bar runs past
+     the right edge of the viewport.
+   ========================================================================== */
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Narrow desktop band: the centred logo + menu group only fits from about
+   830px up, so trim the menu items just below that instead of wrapping. */
+@media (min-width: 769px) and (max-width: 830px) {
+  #mega-menu-wrap-primary #mega-menu-primary>li.mega-menu-item>a.mega-menu-link {
+    font-size: 22px;
+    line-height: 45px;
+    padding: 0 6px;
+  }
+}
+
+/* ==========================================================================
    Header: Logo Inline With Menu
    Moves the logo out of its absolute top-left corner and places it on the
    same line as the menu items, immediately to the left of "Illustrations".

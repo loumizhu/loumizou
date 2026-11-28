@@ -542,13 +542,18 @@ const HOVER_CONFIG = {
         let lastGlyphTime = 0;
         let currentGlyph = getRandomGlyph();
 
-        // Glide the card's height toward its content height every frame, so
-        // line wraps and the title-to-desc baton pass ease smoothly instead
-        // of jumping abruptly. scrollHeight excludes the border, so add it
-        // back (box-sizing: border-box).
+        // Glide the card's height toward its natural content height every
+        // frame, so line wraps and the title-to-desc baton pass ease smoothly
+        // instead of jumping abruptly. scrollHeight never reports less than
+        // the fixed clientHeight, so the natural height is measured by
+        // momentarily setting height to auto.
         cardEl._lzH = cardEl.offsetHeight;
         function heightTarget() {
-            return cardEl.scrollHeight + (cardEl.offsetHeight - cardEl.clientHeight);
+            var prev = cardEl.style.height;
+            cardEl.style.height = 'auto';
+            var natural = cardEl.offsetHeight;
+            cardEl.style.height = prev;
+            return natural;
         }
         function smoothHeight() {
             const target = heightTarget();
