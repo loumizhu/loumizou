@@ -239,6 +239,14 @@ body {
   --lz-bar-h: 70px;
 }
 
+/* Match the homepage header row geometry on every page: the sub-pages'
+   theme CSS pulls this row 16px/20px outside the page box (a 5px horizontal
+   overflow), while the homepage row sits flush. */
+#el-8eaa380c {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
 @media (max-width: 768px) {
   #el-9ddf67a1 {
     --lz-bar-h: 80px;
