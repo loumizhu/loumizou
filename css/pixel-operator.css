@@ -200,13 +200,25 @@
 /* ==========================================================================
    Header: Logo Inline With Menu
    Moves the logo out of its absolute top-left corner and places it on the
-   same line as the menu items, right next to the first item on its left.
-   Its height is a percentage of the top toolbar (no fixed pixel size), so
-   it always stays contained in the bar: ~50px on the 70px desktop bar,
-   ~58px on the 80px mobile toggle bar.
-   Targets the wrapper classes (not the per-page element ids) so it works on
-   every page: index #el-70fe77d6, environments #el-fb91fa04, about #el-1f238692.
+   same line as the menu items, immediately to the left of "Illustrations".
+   Its height is 72% of the top toolbar height (kept in --lz-bar-h, which
+   mirrors the theme's 70px desktop bar and 80px mobile toggle bar), so it
+   always stays contained in the bar: ~50px tall on desktop, ~58px on mobile.
+   Width derives from the real logo file ratio (400x285), so nothing is
+   cropped. Targets the wrapper classes (not the per-page element ids) so it
+   works on every page: index #el-70fe77d6, environments #el-fb91fa04,
+   about #el-1f238692.
    ========================================================================== */
+#el-9ddf67a1 {
+  --lz-bar-h: 70px;
+}
+
+@media (max-width: 768px) {
+  #el-9ddf67a1 {
+    --lz-bar-h: 80px;
+  }
+}
+
 #el-9ddf67a1 > .vce-col-inner > .vce-col-content {
   display: flex;
   align-items: center;
@@ -223,9 +235,9 @@
   position: static !important;
   left: auto !important;
   top: auto !important;
-  width: auto !important;
-  height: 72% !important;
-  aspect-ratio: 85 / 65;
+  width: calc(var(--lz-bar-h) * .72 * 400 / 285) !important;
+  max-width: none !important;
+  height: calc(var(--lz-bar-h) * .72) !important;
   display: block !important;
   visibility: visible !important;
   float: none !important;
@@ -237,12 +249,12 @@
   display: block;
   margin: 0;
   line-height: 0;
-  width: auto !important;
+  width: 100% !important;
   height: 100%;
 }
 
 /* Neutralise the inline padding-bottom aspect hack; the wrapper's
-   aspect-ratio above now controls the shape. */
+   height/width above now controls the shape. */
 #el-9ddf67a1 .vce-single-image-inner {
   padding-bottom: 0 !important;
   height: 100%;
@@ -257,6 +269,19 @@
 #el-9ddf67a1 .vce-shortcode {
   flex: 1 1 auto;
   min-width: 0;
+}
+
+/* Desktop: keep logo and menu grouped together, centred as one unit, so the
+   logo really sits right before the "Illustrations" item. Mobile keeps the
+   full-width toggle bar. */
+@media (min-width: 769px) {
+  #el-9ddf67a1 > .vce-col-inner > .vce-col-content {
+    justify-content: center;
+  }
+
+  #el-9ddf67a1 .vce-shortcode {
+    flex: 0 1 auto !important;
+  }
 }
 
 /* ==========================================================================

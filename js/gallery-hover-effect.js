@@ -544,10 +544,14 @@ const HOVER_CONFIG = {
 
         // Glide the card's height toward its content height every frame, so
         // line wraps and the title-to-desc baton pass ease smoothly instead
-        // of jumping abruptly.
+        // of jumping abruptly. scrollHeight excludes the border, so add it
+        // back (box-sizing: border-box).
         cardEl._lzH = cardEl.offsetHeight;
+        function heightTarget() {
+            return cardEl.scrollHeight + (cardEl.offsetHeight - cardEl.clientHeight);
+        }
         function smoothHeight() {
-            const target = cardEl.scrollHeight;
+            const target = heightTarget();
             if (Math.abs(target - cardEl._lzH) > 0.5) {
                 cardEl._lzH += (target - cardEl._lzH) * 0.2;
                 if (Math.abs(target - cardEl._lzH) < 0.5) cardEl._lzH = target;
@@ -612,10 +616,16 @@ const HOVER_CONFIG = {
                     titleEl.innerHTML = `${escapeHtml(titleText)}<span class="lz-hover-cursor is-settled">▌</span>`;
                 }
             }
-            // COMPLETED (elapsed > TOTAL_MS)
+            // COMPLETED (elapsed > TOTAL_MS): keep gliding until the height
+            // has fully settled, then release it back to auto without a snap.
             else {
                 titleEl.textContent = titleText;
                 if (hasDesc) descEl.textContent = descText;
+                if (Math.abs(heightTarget() - cardEl._lzH) > 0.5) {
+                    smoothHeight();
+                    rafId = requestAnimationFrame(tick);
+                    return;
+                }
                 releaseHeight();
                 return;
             }

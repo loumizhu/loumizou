@@ -11,12 +11,19 @@
   }
 
   // Portrait artwork gets the floating side card, landscape gets the bottom card.
+  // The counter shows 1-based "N / M"; data-photoswipe-index is 0-based.
   function classifyOrientation(pswp) {
     var counter = pswp.querySelector('.pswp__counter');
     var idx = counter ? parseInt(counter.textContent, 10) : NaN;
-    if (isNaN(idx) || idx < 0) return;
-    var img = document.querySelector('[data-photoswipe-image][data-photoswipe-index="' + idx + '"] img');
-    if (!img || !img.naturalWidth) return;
+    if (isNaN(idx) || idx < 1) {
+      pswp.classList.remove('lz-orient-portrait', 'lz-orient-landscape');
+      return;
+    }
+    var img = document.querySelector('[data-photoswipe-image][data-photoswipe-index="' + (idx - 1) + '"] img');
+    if (!img || !img.naturalWidth) {
+      pswp.classList.remove('lz-orient-portrait', 'lz-orient-landscape');
+      return;
+    }
     var portrait = img.naturalHeight > img.naturalWidth;
     pswp.classList.toggle('lz-orient-portrait', portrait);
     pswp.classList.toggle('lz-orient-landscape', !portrait);
@@ -25,16 +32,15 @@
   // While the lightbox is open, the mouse wheel switches images instead of
   // scrolling (or closing) anything in the page behind it. Scrolling inside
   // the info card still works, and a zoomed-in image still pans.
-  function initWheelNavigation() {
+  function makeWheelHandler() {
     var lastSwitch = 0;
-    window.addEventListener('wheel', function (e) {
+    return function (e) {
       var pswp = document.querySelector('.pswp.pswp--open');
       if (!pswp) return;
       if (e.target && e.target.closest && e.target.closest('.pswp__caption')) return;
       if (pswp.classList.contains('pswp--zoomed-in')) return;
       if (e.cancelable) e.preventDefault();
       e.stopImmediatePropagation();
-      e.stopPropagation();
       var scale = e.deltaMode === 1 ? 18 : 1;
       var d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
       d *= scale;
@@ -43,7 +49,7 @@
       lastSwitch = now;
       var btn = pswp.querySelector(d > 0 ? '.pswp__button--arrow--right' : '.pswp__button--arrow--left');
       if (btn) btn.click();
-    }, { capture: true, passive: false });
+    };
   }
 
   function setup() {
@@ -51,7 +57,6 @@
     if (!pswp || pswp.dataset.lzReady) return !!pswp;
     pswp.dataset.lzReady = '1';
     pswp.classList.add('pswp--lz');
-    // If PhotoSwipe already measured the full-width viewport, make it re-measure with the card in place.
     setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 0);
     var caption = pswp.querySelector('.pswp__caption:not(.pswp__caption--fake)');
     if (caption) {
@@ -82,11 +87,21 @@
         syncChip();
       });
       pswp.appendChild(chip);
-      // While open, lock the page behind the lightbox; collapse the card on close.
+      // While open, lock the page behind the lightbox and enable wheel
+      // navigation (attached only while open so normal scrolling on the page
+      // keeps the browser's fast path); collapse the card on close.
       if (window.MutationObserver) {
+        var wheelHandler = null;
         new MutationObserver(function () {
           var open = pswp.classList.contains('pswp--open');
           document.documentElement.classList.toggle('lz-lightbox-open', open);
+          if (open && !wheelHandler) {
+            wheelHandler = makeWheelHandler();
+            window.addEventListener('wheel', wheelHandler, { capture: true, passive: false });
+          } else if (!open && wheelHandler) {
+            window.removeEventListener('wheel', wheelHandler, { capture: true });
+            wheelHandler = null;
+          }
           if (!open && pswp.classList.contains('lz-caption-open')) {
             pswp.classList.remove('lz-caption-open');
             syncChip();
@@ -96,7 +111,6 @@
     }
     return true;
   }
-  initWheelNavigation();
   if (!setup()) {
     // PhotoSwipe adds its template on first open: watch for it.
     var obs = new MutationObserver(function () { if (setup()) obs.disconnect(); });

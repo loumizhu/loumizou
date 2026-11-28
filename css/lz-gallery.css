@@ -13,15 +13,18 @@
 .pswp--lz .pswp__scroll-wrap { width: 100%; }
 .pswp--lz .pswp__ui--idle .pswp__caption { opacity: 1; }
 
-/* Page behind the lightbox must not scroll while the lightbox is open */
+/* Page behind the lightbox must not scroll while the lightbox is open;
+   the stable gutter keeps the page from reflowing when the scrollbar hides */
+html { scrollbar-gutter: stable; }
 html.lz-lightbox-open { overflow: hidden !important; }
 
-/* Landscape artwork: artwork is wide, so the card docks to the bottom centre */
+/* Landscape artwork: artwork is wide, so the card docks to the bottom centre
+   as a compact strip that scrolls for the rest */
 @media (min-width: 900px) {
   .pswp--lz.lz-orient-landscape .pswp__caption {
     right: auto; left: 50%; transform: translateX(-50%);
     width: min(560px, calc(100vw - 48px));
-    max-height: 38vh;
+    max-height: 24vh;
   }
 
   /* Portrait artwork: artwork is tall, so the card floats in the right pillarbox */
