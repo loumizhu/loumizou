@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberPunk ArchiGirl — Loumizou — Art Journal</title>
+  <meta name="description" content="CyberPunk ArchiGirl — illustration by Loumizou">
+  <link rel="canonical" href="https://loumizhu.github.io/loumizou/blog/posts/2024-06-15-cyberpunk-archigirl/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CyberPunk ArchiGirl">
+  <meta property="og:description" content="CyberPunk ArchiGirl — illustration by Loumizou">
+  <meta property="og:url" content="https://loumizhu.github.io/loumizou/blog/posts/2024-06-15-cyberpunk-archigirl/">
+  <meta property="og:image" content="https://loumizhu.github.io/loumizou/blog/images/2024-06-15-cyberpunk-archigirl-01.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../../css/pixel-operator.css">
+  <link rel="stylesheet" href="../../css/blog.css">
+</head>
+<body>
+<header class="lz-site-header">
+  <div class="lz-space-layer lz-space-bg" aria-hidden="true"></div>
+  <div class="lz-space-layer lz-space-stars" aria-hidden="true"></div>
+  <div class="lz-space-layer lz-space-nebula" aria-hidden="true"></div>
+  <div class="lz-header-inner">
+    <a class="lz-brand-group" href="../../index.html" title="Loumizou — Art Journal">
+      <img src="../../../img/Logo-Signature-Z-Gharbi-loumizou-Maghribi-DAUB-Inked-400px.png" alt="Loumizou Logo" width="68" height="52">
+      <span class="lz-brand-title">Loumizou — Art Journal</span>
+    </a>
+    <div class="lz-header-right">
+      <a class="lz-portfolio-link" href="../../../index.html">Portfolio Website</a>
+
+    </div>
+  </div>
+</header>
+
+<main class="journal-shell">
+  <div class="post-breadcrumb">
+    <a class="back-link" href="../../index.html">&larr; Back to Art Journal</a>
+  </div>
+
+  <article class="journal-entry">
+    <header class="entry-header">
+      <h1 class="entry-title">CyberPunk ArchiGirl</h1>
+      <time class="entry-date" datetime="2024-06-15">Jun 15, 2024</time>
+    </header>
+  <div class="entry-media">
+    <figure class="entry-figure">
+      <button type="button" class="entry-img-btn" data-caption="CyberPunk ArchiGirl" aria-label="View full artwork: CyberPunk ArchiGirl">
+        <img class="entry-img" src="../../images/2024-06-15-cyberpunk-archigirl-01.webp" alt="CyberPunk ArchiGirl" width="1800" height="2007" decoding="async">
+      </button>
+    </figure>
+  </div>
+
+  </article>
+
+  <nav class="post-pager" aria-label="Post navigation">
+    <a class="pager-card" href="../2024-06-15-cyberpunk-archigirl-1/index.html"><span class="pager-label">&larr; Newer Post</span><span class="pager-title">CyberPunk ArchiGirl 1</span></a><a class="pager-card is-next" href="../2024-06-15-cassandra-character-design-002/index.html"><span class="pager-label">Older Post &rarr;</span><span class="pager-title">Cassandra Character Design 002</span></a>
+  </nav>
+</main>
+
+<footer class="unified-site-footer">
+  <div class="unified-footer-inner">
+    <nav class="unified-footer-menu" aria-label="Footer Navigation">
+      <a href="../../../index.html">Portfolio</a>
+      <a href="../../../blog/index.html" aria-current="page">Art Journal</a>
+      <a href="../../../about/index.html">Contact</a>
+    </nav>
+    <span class="unified-footer-separator" aria-hidden="true">|</span>
+    <div class="unified-footer-rights">
+      &copy; all rights reserved &mdash; <a href="mailto:zou.gharbi@gmail.com">zou.gharbi@gmail.com</a>
+    </div>
+  </div>
+</footer>
+<div id="lz-lightbox" class="lz-lightbox" role="dialog" aria-modal="true" aria-label="Artwork Viewer">
+  <button type="button" class="lz-lightbox-close" aria-label="Close">&times; Close</button>
+  <img id="lz-lightbox-img" src="" alt="">
+  <div id="lz-lightbox-caption" class="lz-lightbox-caption"></div>
+</div>
+<script>
+(function() {
+  var lb = document.getElementById('lz-lightbox');
+  var lbImg = document.getElementById('lz-lightbox-img');
+  var lbCap = document.getElementById('lz-lightbox-caption');
+  if (!lb) return;
+  function closeLb() {
+    lb.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest('.entry-img-btn');
+    if (btn) {
+      var img = btn.querySelector('img');
+      if (img) {
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || '';
+        lbCap.textContent = btn.getAttribute('data-caption') || img.alt || '';
+        lbCap.style.display = lbCap.textContent ? 'block' : 'none';
+        lb.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+      return;
+    }
+    if (e.target === lb || e.target.closest('.lz-lightbox-close')) {
+      closeLb();
+    }
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLb();
+  });
+})();
+</script>
+</body>
+</html>
