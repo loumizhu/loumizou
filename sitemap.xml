@@ -134,7 +134,7 @@
   <!-- lz-blog-sitemap -->
   <url>
     <loc>https://loumizhu.github.io/loumizou/blog/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -214,55 +214,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://loumizhu.github.io/loumizou/blog/images/2024-06-15-exploring-new-planet-01.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://loumizhu.github.io/loumizou/blog/posts/2024-06-15-cyberpunk-archigirl-7/</loc>
-    <lastmod>2024-06-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://loumizhu.github.io/loumizou/blog/images/2024-06-15-cyberpunk-archigirl-7-01.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://loumizhu.github.io/loumizou/blog/posts/2024-06-15-cyberpunk-archigirl-6/</loc>
-    <lastmod>2024-06-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://loumizhu.github.io/loumizou/blog/images/2024-06-15-cyberpunk-archigirl-6-01.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://loumizhu.github.io/loumizou/blog/posts/2024-06-15-cyberpunk-archigirl-5/</loc>
-    <lastmod>2024-06-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://loumizhu.github.io/loumizou/blog/images/2024-06-15-cyberpunk-archigirl-5-01.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://loumizhu.github.io/loumizou/blog/posts/2024-06-15-cyberpunk-archigirl-4/</loc>
-    <lastmod>2024-06-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://loumizhu.github.io/loumizou/blog/images/2024-06-15-cyberpunk-archigirl-4-01.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://loumizhu.github.io/loumizou/blog/posts/2024-06-15-cyberpunk-archigirl-3/</loc>
-    <lastmod>2024-06-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://loumizhu.github.io/loumizou/blog/images/2024-06-15-cyberpunk-archigirl-3-01.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://loumizhu.github.io/loumizou/blog/posts/2024-06-15-cyberpunk-archigirl-2/</loc>
-    <lastmod>2024-06-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://loumizhu.github.io/loumizou/blog/images/2024-06-15-cyberpunk-archigirl-2-01.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://loumizhu.github.io/loumizou/blog/posts/2024-06-15-cyberpunk-archigirl-1/</loc>
-    <lastmod>2024-06-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image><image:loc>https://loumizhu.github.io/loumizou/blog/images/2024-06-15-cyberpunk-archigirl-1-01.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://loumizhu.github.io/loumizou/blog/posts/2024-06-15-cyberpunk-archigirl/</loc>
