@@ -20,8 +20,7 @@
           "caption": ""
         }
       ],
-      "draft": false,
-      "source": "upload:2024/11/Sketch-2024-07-19-17-45-06.jpg"
+      "draft": false
     },
     {
       "id": "2024-09-15-on-rooftop-002-thumb",
@@ -127,48 +126,6 @@
       ],
       "draft": false,
       "source": "upload:2024/06/Tronga-Concept-Art.jpg"
-    },
-    {
-      "id": "2024-06-15-round-glass-girl-2",
-      "slug": "2024-06-15-round-glass-girl-2",
-      "title": "Round Glass Girl",
-      "date": "2024-06-15",
-      "tags": [
-        "2024"
-      ],
-      "story": "",
-      "images": [
-        {
-          "src": "images/2024-06-15-round-glass-girl-2-01.webp",
-          "alt": "Round Glass Girl",
-          "width": 1465,
-          "height": 827,
-          "caption": ""
-        }
-      ],
-      "draft": false,
-      "source": "upload:2024/06/round-glass-girl.png"
-    },
-    {
-      "id": "2024-06-15-round-glass-girl-1",
-      "slug": "2024-06-15-round-glass-girl-1",
-      "title": "Round Glass Girl 1",
-      "date": "2024-06-15",
-      "tags": [
-        "2024"
-      ],
-      "story": "",
-      "images": [
-        {
-          "src": "images/2024-06-15-round-glass-girl-1-01.webp",
-          "alt": "Round Glass Girl 1",
-          "width": 1465,
-          "height": 827,
-          "caption": ""
-        }
-      ],
-      "draft": false,
-      "source": "upload:2024/06/round-glass-girl-1.png"
     },
     {
       "id": "2024-06-15-round-glass-girl",
